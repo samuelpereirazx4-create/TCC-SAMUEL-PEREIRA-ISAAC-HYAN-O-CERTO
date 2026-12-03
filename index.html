@@ -1,0 +1,2214 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consciente - Eu decido. Eu protejo.</title>
+    <!-- Google Fonts for modern premium typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="app" id="main-app-container">
+
+    <!-- Tela inicial -->
+    <section class="home" id="section-home">
+        <div class="logo" id="home-avatar">🧠</div>
+        <h1>Consciente</h1>
+        <p>Eu decido. Eu protejo.</p>
+        <span class="tagline">Informação transforma escolhas.</span>
+        
+        <!-- Formulário para Criar/Editar Perfil -->
+        <div id="profile-setup" class="hidden">
+            <div class="setup-group">
+                <label for="input-username">Seu Nome:</label>
+                <input type="text" id="input-username" placeholder="Digite seu nome..." maxlength="15">
+            </div>
+            
+            <div class="setup-group">
+                <label>Escolha um Avatar:</label>
+                <div class="avatar-choices" id="setup-avatar-choices">
+                    <!-- Gerado dinamicamente com travas do Battle Pass -->
+                </div>
+            </div>
+            <button id="btn-save-profile">Criar e Entrar</button>
+            <button class="secondary" id="btn-cancel-setup" style="margin-top: 8px;">Voltar</button>
+        </div>
+        
+        <div id="home-buttons">
+            <button id="btn-entrar">Entrar</button>
+            <button class="secondary" id="btn-criar-perfil">Criar Perfil</button>
+        </div>
+    </section>
+
+    <!-- Perfil (Visível no Dashboard e na aba Perfil) -->
+    <section class="perfil hidden" id="section-perfil">
+        <h2 id="header-welcome">Olá, Lucas! 👋</h2>
+        <div class="level" id="profile-level-card">
+            <h3><span id="user-avatar-disp">🧠</span> <span id="user-badge">Protetor do Cérebro</span></h3>
+            
+            <div class="level-stats">
+                <p>Nível <span id="user-level">5</span></p>
+                <span class="xp-badge" id="xp-text">70 / 100 XP</span>
+            </div>
+            
+            <div class="barra">
+                <div id="level-progress" style="width: 70%;"></div>
+            </div>
+            
+            <div class="level-footer">
+                <small id="streak-text">🔥 7 dias de aprendizado</small>
+                <button id="btn-edit-profile-shortcut">Editar Perfil</button>
+            </div>
+        </div>
+
+        <!-- Sub-seção: Missões & Battle Pass (Visíveis apenas na aba Perfil) -->
+        <div id="perfil-battlepass-container" class="hidden" style="margin-top:20px;">
+            <!-- Missões Diárias -->
+            <div class="card missions-card">
+                <h3>📅 Missões Diárias (Farming XP)</h3>
+                <div class="missions-list">
+                    <div class="mission-item" id="quest-mood">
+                        <span class="mission-status-icon">⬜</span>
+                        <div class="mission-details">
+                            <span class="mission-title">Registrar Humor</span>
+                            <span class="mission-xp">+10 XP</span>
+                        </div>
+                    </div>
+                    <div class="mission-item" id="quest-quiz">
+                        <span class="mission-status-icon">⬜</span>
+                        <div class="mission-details">
+                            <span class="mission-title">Responder ao Quiz</span>
+                            <span class="mission-xp">+20 XP</span>
+                        </div>
+                    </div>
+                    <div class="mission-item" id="quest-snake">
+                        <span class="mission-status-icon">⬜</span>
+                        <div class="mission-details">
+                            <span class="mission-title">Fazer 50+ pts na Cobrinha</span>
+                            <span class="mission-xp">+25 XP</span>
+                        </div>
+                    </div>
+                    <div class="mission-item" id="quest-catcher">
+                        <span class="mission-status-icon">⬜</span>
+                        <div class="mission-details">
+                            <span class="mission-title">Fazer 50+ pts no Coletor</span>
+                            <span class="mission-xp">+25 XP</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Passe da Mente -->
+            <div class="card battlepass-card">
+                <div class="battlepass-header">
+                    <h3>⚡ Passe da Mente</h3>
+                    <span class="bp-season-tag">TEMPORADA 1</span>
+                </div>
+                <p class="bp-desc">Evolua seu nível de Protetor para liberar avatares e estilos visuais (HUD) do app!</p>
+                
+                <div id="battlepass-tiers-container">
+                    <!-- Tiers gerados dinamicamente via JS -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu (Visível na aba Dashboard) -->
+    <section class="menu hidden" id="section-menu">
+        <h2>Aprenda e evolua</h2>
+        <div class="cards">
+            <div class="card">
+                <h3>📚 Aprender</h3>
+                <p>Descubra como álcool, vape e outras substâncias podem afetar o cérebro.</p>
+                <button class="menu-shortcut" data-target="aprender">Explorar</button>
+            </div>
+            <div class="card">
+                <h3>🎮 Desafios</h3>
+                <p>Pratique decisões em situações reais.</p>
+                <button class="menu-shortcut" data-target="desafios">Jogar</button>
+            </div>
+            <div class="card">
+                <h3>🧠 Saúde Mental</h3>
+                <p>Registre seus sentimentos e cuide de você.</p>
+                <button class="menu-shortcut" data-target="saude">Acessar</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Módulos (Visível na aba Aprender) -->
+    <section class="modulos hidden" id="section-modulos">
+        <h2>Módulos educativos</h2>
+        <div class="drug">
+            <h3>🍺 Álcool</h3>
+            <p>Entenda os efeitos do álcool no cérebro e nas escolhas.</p>
+            <button class="btn-info" data-subject="alcool">Ver conteúdo</button>
+        </div>
+        <div class="drug">
+            <h3>💨 Vape</h3>
+            <p>Conheça os riscos e mitos sobre cigarros eletrônicos.</p>
+            <button class="btn-info" data-subject="vape">Ver conteúdo</button>
+        </div>
+        <div class="drug">
+            <h3>🌿 Cannabis</h3>
+            <p>Informação baseada em ciência para escolhas conscientes.</p>
+            <button class="btn-info" data-subject="cannabis">Ver conteúdo</button>
+        </div>
+    </section>
+
+    <!-- Quiz, Cenários & Arcade (Visível na aba Desafios) -->
+    <section class="quiz hidden" id="section-quiz">
+        <h2>Desafios e Mini-Games</h2>
+        
+        <!-- Segmented Toggle de Modo (Três modos) -->
+        <div class="segmented-control">
+            <button id="toggle-quiz-mode" class="segment-btn active">🎯 Quiz</button>
+            <button id="toggle-game-mode" class="segment-btn">🎭 Decisões</button>
+            <button id="toggle-arcade-mode" class="segment-btn">🕹️ Arcade</button>
+        </div>
+
+        <!-- Modo 1: Quiz Dinâmico -->
+        <div id="quiz-content-area">
+            <div class="question" id="quiz-question-container" style="margin-top: 0;">
+                <p id="quiz-question-text">Seus amigos oferecem uma substância em uma festa. Qual atitude é melhor?</p>
+                <div id="quiz-options-container">
+                    <!-- Gerado dinamicamente -->
+                </div>
+                <div id="quiz-feedback" class="quiz-feedback"></div>
+                <button id="btn-next-quiz" class="hidden">Próxima Pergunta ➔</button>
+            </div>
+        </div>
+
+        <!-- Modo 2: Jogo de Escolhas (Cenários) -->
+        <div id="game-content-area" class="hidden">
+            <div class="game-card">
+                <div class="game-status">
+                    <span>🧠 Mente: <strong id="game-health">100%</strong></span>
+                    <span>⚡ Foco: <strong id="game-focus">100%</strong></span>
+                </div>
+                
+                <div class="game-bars">
+                    <div class="barra-sm"><div id="game-health-bar" style="width:100%;"></div></div>
+                    <div class="barra-sm"><div id="game-focus-bar" style="width:100%;"></div></div>
+                </div>
+
+                <p id="game-text">Carregando história...</p>
+
+                <div id="game-options">
+                    <!-- Opções dinâmicas de decisões -->
+                </div>
+
+                <button id="btn-restart-game" class="hidden secondary" style="margin-top:15px;">Recomeçar Desafio ⟲</button>
+            </div>
+        </div>
+
+        <!-- Modo 3: Arcade (Mini-games Canvas) -->
+        <div id="arcade-content-area" class="hidden">
+            <!-- Tela de Seleção do Jogo -->
+            <div id="arcade-selection">
+                <div class="card game-select-card" data-game="snake" style="cursor:pointer; margin-top:0;">
+                    <div style="display:flex; align-items:center; gap:12px;">
+                        <span style="font-size:35px;">🐍</span>
+                        <div>
+                            <h3 style="margin-bottom:2px; color:#10b981; font-family:'Outfit', sans-serif;">Cobrinha Saudável</h3>
+                            <p style="font-size:12px; color:#64748b; line-height:1.4;">Coma hábitos saudáveis (🍎, 📚, 💧) e desvie de vape/bebidas!</p>
+                            <small style="color:#0f172a; font-weight:700;">Recorde: <span id="snake-highscore">0</span> pts</small>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card game-select-card" data-game="catcher" style="cursor:pointer; margin-top:15px;">
+                    <div style="display:flex; align-items:center; gap:12px;">
+                        <span style="font-size:35px;">🛡️</span>
+                        <div>
+                            <h3 style="margin-bottom:2px; color:#2563eb; font-family:'Outfit', sans-serif;">Coletor de Neurônios</h3>
+                            <p style="font-size:12px; color:#64748b; line-height:1.4;">Apare hábitos bons e desvie dos vapes/álcool que caem!</p>
+                            <small style="color:#0f172a; font-weight:700;">Recorde: <span id="catcher-highscore">0</span> pts</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card game-select-card" data-game="surfer" style="cursor:pointer; margin-top:15px;">
+                    <div style="display:flex; align-items:center; gap:12px;">
+                        <span style="font-size:35px;">🏃‍♂️</span>
+                        <div>
+                            <h3 style="margin-bottom:2px; color:#f59e0b; font-family:'Outfit', sans-serif;">Corrida Mental</h3>
+                            <p style="font-size:12px; color:#64748b; line-height:1.4;">Desvie dos perigos mudando de faixa! Colete hábitos saudáveis.</p>
+                            <small style="color:#0f172a; font-weight:700;">Recorde: <span id="surfer-highscore">0</span> pts</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card game-select-card" data-game="slicer" style="cursor:pointer; margin-top:15px;">
+                    <div style="display:flex; align-items:center; gap:12px;">
+                        <span style="font-size:35px;">⚔️</span>
+                        <div>
+                            <h3 style="margin-bottom:2px; color:#ec4899; font-family:'Outfit', sans-serif;">Cortador de Toxinas</h3>
+                            <p style="font-size:12px; color:#64748b; line-height:1.4;">Corte vapes e garrafas! Deixe frutas e cérebros passarem!</p>
+                            <small style="color:#0f172a; font-weight:700;">Recorde: <span id="slicer-highscore">0</span> pts</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Container Geral de Execução do Jogo -->
+            <div id="arcade-gameplay-container" class="hidden" style="margin-top:15px;">
+                <!-- Cabeçalho do Jogo -->
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                    <button id="btn-back-to-arcade" style="margin:0; width:auto; padding:6px 12px; font-size:12px; background:#e2e8f0; color:#475569; border-radius:8px; box-shadow:none;">➔ Sair</button>
+                    <div style="font-weight:700; font-size:14px; color:#0f172a;" id="hud-stats-area">
+                        Pontos: <span id="game-score-val">0</span>
+                    </div>
+                </div>
+
+                <!-- Canvas Wrapper -->
+                <div class="canvas-wrapper">
+                    <canvas id="arcade-canvas" width="320" height="240"></canvas>
+                    
+                    <!-- Game Over Overlay -->
+                    <div id="game-over-overlay" class="hidden">
+                        <span style="font-size:45px; margin-bottom:5px;">💀</span>
+                        <h3 id="game-over-title">Fim de Jogo</h3>
+                        <p id="game-over-reason">Você bateu na parede!</p>
+                        <div class="game-results">
+                            <span>Pontos: <strong id="game-final-score">0</strong></span>
+                            <span>XP ganho: <strong id="game-xp-rewarded">0</strong></span>
+                        </div>
+                        <button id="btn-restart-arcade" style="margin:0; width:auto; padding:10px 20px; background:#22c55e;">Jogar de Novo ⟲</button>
+                    </div>
+                </div>
+
+                <!-- Painel de Controles Touch (Snake D-Pad) -->
+                <div id="controls-snake" class="hidden dpad-container">
+                    <button class="dpad-btn" id="dpad-up">▲</button>
+                    <div class="dpad-row">
+                        <button class="dpad-btn" id="dpad-left">◀</button>
+                        <button class="dpad-btn" id="dpad-right">▶</button>
+                    </div>
+                    <button class="dpad-btn" id="dpad-down">▼</button>
+                </div>
+
+                <!-- Painel de Controles Touch (Catcher Lateral / Runner Faixas) -->
+                <div id="controls-catcher" class="hidden catcher-control-row">
+                    <button class="catcher-btn" id="catcher-left">◀ Esquerda</button>
+                    <button class="catcher-btn" id="catcher-right">Direita ▶</button>
+                </div>
+
+                <!-- Dica -->
+                <p style="font-size:11px; color:#64748b; text-align:center; margin-top:15px; font-style:italic;" id="control-hint-text">
+                    No PC, use as setas do teclado para jogar!
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Saúde mental (Visível na aba Saúde Mental) -->
+    <section class="mental hidden" id="section-mental">
+        <h2>Como você está hoje?</h2>
+        <div class="emojis">
+            <span class="emoji-item" data-mood="😃">😃</span>
+            <span class="emoji-item" data-mood="🙂">🙂</span>
+            <span class="emoji-item" data-mood="😐">😐</span>
+            <span class="emoji-item" data-mood="😔">😔</span>
+            <span class="emoji-item" data-mood="😰">😰</span>
+        </div>
+        <button id="btn-registrar-feeling">Registrar sentimento</button>
+        <div id="mood-feedback" class="mood-feedback" style="display:none;"></div>
+        
+        <!-- Histórico de Sentimentos -->
+        <div class="mood-history-card">
+            <h3>📋 Registro de Sentimentos</h3>
+            <div id="mood-history-list">
+                <p class="empty-history">Nenhum registro ainda hoje.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SOS (Visível no final do Dashboard e na aba de Saúde Mental) -->
+    <section class="sos hidden" id="section-sos">
+        <h2>🆘 Precisa de ajuda?</h2>
+        <p>Você pode buscar apoio e conversar com pessoas preparadas para ajudar.</p>
+        <button id="btn-sos-modal">Encontrar ajuda</button>
+    </section>
+
+    <!-- Barra inferior -->
+    <footer class="hidden" id="app-footer">
+        <span class="nav-item active" data-tab="home">🏠</span>
+        <span class="nav-item" data-tab="aprender">📚</span>
+        <span class="nav-item" data-tab="desafios">🎮</span>
+        <span class="nav-item" data-tab="saude">🧠</span>
+        <span class="nav-item" data-tab="perfil">👤</span>
+    </footer>
+
+</div>
+
+<!-- Modal SOS -->
+<div id="sos-modal" class="modal hidden">
+    <div class="modal-content">
+        <span class="close-modal">&times;</span>
+        <h2>🆘 Canais de Apoio</h2>
+        <p>Se você ou alguém que você conhece precisa de apoio emocional ou orientação sobre drogas e saúde mental, existem canais gratuitos, anônimos e confidenciais disponíveis:</p>
+        <div class="support-channels">
+            <div class="channel">
+                <h4>📞 CVV (Valorização da Vida)</h4>
+                <p>Apoio emocional gratuito 24h por dia.</p>
+                <a href="tel:188" class="channel-btn">Ligar para o 188</a>
+            </div>
+            <div class="channel">
+                <h4>🏥 CAPS (Rede SUS)</h4>
+                <p>Centros de Atenção Psicossocial perto de você.</p>
+                <a href="https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/s/saude-mental" target="_blank" class="channel-btn">Encontrar CAPS</a>
+            </div>
+            <div class="channel">
+                <h4>💬 Chat Online CVV</h4>
+                <p>Converse com um voluntário por texto.</p>
+                <a href="https://www.cvv.org.br/" target="_blank" class="channel-btn secondary-btn">Acessar Chat</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Conteúdo Educativo -->
+<div id="info-modal" class="modal hidden">
+    <div class="modal-content">
+        <span class="close-info-modal">&times;</span>
+        <h2 id="info-title">Título do Conteúdo</h2>
+        <div id="info-body">
+            <!-- Conteúdo dinâmico via JS -->
+        </div>
+    </div>
+</div>
+
+<!-- Modal Level Up Celebration -->
+<div id="levelup-modal" class="modal hidden">
+    <div class="modal-content levelup-content">
+        <span class="close-levelup-modal">&times;</span>
+        <span class="levelup-emoji">🎉</span>
+        <h2>Novo Nível Alcançado!</h2>
+        <p>Parabéns! Você avançou para o <strong>Nível <span id="new-level-val">6</span></strong>!</p>
+        <p class="levelup-subtitle">Você está fortalecendo sua mente e fazendo escolhas conscientes.</p>
+        <button id="btn-close-levelup">Continuar Jornada</button>
+    </div>
+</div>
+
+<!-- Script -->
+<script>
+    // --- ESTADO DO APLICATIVO ---
+    let state = {
+        username: 'Lucas',
+        avatar: '🧠',
+        level: 5,
+        xp: 70,
+        streak: 7,
+        moods: [],
+        quizCompletedIndices: [],
+        snakeHighscore: 0,
+        catcherHighscore: 0,
+        surferHighscore: 0,
+        slicerHighscore: 0,
+        
+        claimedTiers: [1],
+        unlockedAvatars: ['🧠'],
+        unlockedThemes: ['default'],
+        activeTheme: 'default',
+        dailyQuests: {
+            moodLogged: false,
+            quizDone: false,
+            snakeDone: false,
+            catcherDone: false,
+            lastResetDate: ''
+        }
+    };
+
+    // --- BATTLE PASS CONFIGURATION (TIERS) ---
+    const bpRewards = [
+        { tier: 1, level: 1, type: 'avatar', item: '🧠', label: 'Cérebro (Padrão)' },
+        { tier: 2, level: 2, type: 'theme', item: 'glass', label: 'Tema Vidro Glassmorfismo' },
+        { tier: 3, level: 3, type: 'avatar', item: '🛡️', label: 'Escudo Protetor' },
+        { tier: 4, level: 4, type: 'theme', item: 'ocean', label: 'Tema Oceano Profundo' },
+        { tier: 5, level: 5, type: 'avatar', item: '⚡', label: 'Raio de Foco' },
+        { tier: 6, level: 6, type: 'theme', item: 'cyberpunk', label: 'Tema Cyberpunk Neon' },
+        { tier: 7, level: 7, type: 'avatar', item: '🌱', label: 'Folha da Calma' },
+        { tier: 8, level: 8, type: 'theme', item: 'forest', label: 'Tema Floresta Menta' },
+        { tier: 9, level: 9, type: 'avatar', item: '🧘', label: 'Monge Meditador' },
+        { tier: 10, level: 10, type: 'theme', item: 'golden', label: 'Tema Mestre Dourado' }
+    ];
+
+    // --- CARREGAR / SALVAR DO LOCALSTORAGE ---
+    function loadState() {
+        const saved = localStorage.getItem('consciente_app_state');
+        if (saved) {
+            try {
+                const parsed = JSON.parse(saved);
+                state = { ...state, ...parsed };
+                if (!state.moods) state.moods = [];
+                if (!state.quizCompletedIndices) state.quizCompletedIndices = [];
+                if (!state.claimedTiers) state.claimedTiers = [1];
+                if (!state.unlockedAvatars) state.unlockedAvatars = ['🧠'];
+                if (!state.unlockedThemes) state.unlockedThemes = ['default'];
+                if (!state.activeTheme) state.activeTheme = 'default';
+                if (!state.dailyQuests) state.dailyQuests = { moodLogged: false, quizDone: false, snakeDone: false, catcherDone: false, lastResetDate: '' };
+                if (!state.surferHighscore) state.surferHighscore = 0;
+                if (!state.slicerHighscore) state.slicerHighscore = 0;
+            } catch (e) {
+                console.error("Erro ao carregar estado do app", e);
+            }
+        }
+        
+        // Verificar reset diário
+        const todayStr = new Date().toDateString();
+        if (state.dailyQuests.lastResetDate !== todayStr) {
+            state.dailyQuests.moodLogged = false;
+            state.dailyQuests.quizDone = false;
+            state.dailyQuests.snakeDone = false;
+            state.dailyQuests.catcherDone = false;
+            state.dailyQuests.lastResetDate = todayStr;
+            saveState();
+        }
+    }
+
+    function saveState() {
+        localStorage.setItem('consciente_app_state', JSON.stringify(state));
+    }
+
+    // --- ELEMENTOS DE TELA E NAVEGAÇÃO ---
+    const btnEntrar = document.getElementById('btn-entrar');
+    const btnCriarPerfil = document.getElementById('btn-criar-perfil');
+    const btnCancelSetup = document.getElementById('btn-cancel-setup');
+    const btnSaveProfile = document.getElementById('btn-save-profile');
+    const inputUsername = document.getElementById('input-username');
+    
+    const sectionHome = document.getElementById('section-home');
+    const homeButtons = document.getElementById('home-buttons');
+    const profileSetup = document.getElementById('profile-setup');
+    const appFooter = document.getElementById('app-footer');
+    
+    const headerWelcome = document.getElementById('header-welcome');
+    const userAvatarDisp = document.getElementById('user-avatar-disp');
+    const userBadge = document.getElementById('user-badge');
+    const userLevelEl = document.getElementById('user-level');
+    const xpTextEl = document.getElementById('xp-text');
+    const progressEl = document.getElementById('level-progress');
+    const streakTextEl = document.getElementById('streak-text');
+    const mainAppContainer = document.getElementById('main-app-container');
+
+    const sections = {
+        perfil: document.getElementById('section-perfil'),
+        menu: document.getElementById('section-menu'),
+        modulos: document.getElementById('section-modulos'),
+        quiz: document.getElementById('section-quiz'),
+        mental: document.getElementById('section-mental'),
+        sos: document.getElementById('section-sos')
+    };
+
+    // --- AVATARES DA CRIAÇÃO DE PERFIL ---
+    let selectedSetupAvatar = '🧠';
+    function renderSetupAvatarChoices() {
+        const container = document.getElementById('setup-avatar-choices');
+        container.innerHTML = '';
+        
+        const allAvatars = [
+            { emoji: '🧠', tier: 1 },
+            { emoji: '🛡️', tier: 3 },
+            { emoji: '⚡', tier: 5 },
+            { emoji: '🌱', tier: 7 },
+            { emoji: '🧘', tier: 9 }
+        ];
+
+        allAvatars.forEach(av => {
+            const span = document.createElement('span');
+            const isUnlocked = state.unlockedAvatars.includes(av.emoji);
+            
+            if (isUnlocked) {
+                span.className = 'avatar-choice';
+                if (av.emoji === selectedSetupAvatar) {
+                    span.classList.add('selected');
+                }
+                span.innerText = av.emoji;
+                span.addEventListener('click', () => {
+                    document.querySelectorAll('.avatar-choice').forEach(c => c.classList.remove('selected'));
+                    span.classList.add('selected');
+                    selectedSetupAvatar = av.emoji;
+                    document.getElementById('home-avatar').innerText = selectedSetupAvatar;
+                });
+            } else {
+                span.className = 'avatar-choice locked-setup-avatar';
+                span.innerHTML = `${av.emoji}<small class="lock-setup-badge">🔒T${av.tier}</small>`;
+                span.title = `Desbloqueia no Passe Tier ${av.tier}`;
+            }
+            container.appendChild(span);
+        });
+    }
+
+    btnCriarPerfil.addEventListener('click', () => {
+        homeButtons.classList.add('hidden');
+        profileSetup.classList.remove('hidden');
+        inputUsername.value = state.username || '';
+        selectedSetupAvatar = state.avatar;
+        document.getElementById('home-avatar').innerText = selectedSetupAvatar;
+        renderSetupAvatarChoices();
+    });
+
+    btnCancelSetup.addEventListener('click', () => {
+        profileSetup.classList.add('hidden');
+        homeButtons.classList.remove('hidden');
+        document.getElementById('home-avatar').innerText = '🧠';
+    });
+
+    btnSaveProfile.addEventListener('click', () => {
+        const name = inputUsername.value.trim();
+        if (!name) {
+            showToast('Por favor, digite um nome!', 'error');
+            return;
+        }
+        state.username = name;
+        state.avatar = selectedSetupAvatar;
+        saveState();
+        updateUIFromState();
+        showToast('Perfil atualizado com sucesso!', 'success');
+        entrarApp();
+    });
+
+    btnEntrar.addEventListener('click', () => {
+        entrarApp();
+    });
+
+    function entrarApp() {
+        sectionHome.classList.add('hidden');
+        appFooter.classList.remove('hidden');
+        irParaAba('home');
+    }
+
+    // SPA View Router
+    function irParaAba(tabName) {
+        stopAllArcadeGames();
+
+        document.querySelectorAll('.nav-item').forEach(item => {
+            if (item.getAttribute('data-tab') === tabName) {
+                item.classList.add('active');
+            } else {
+                item.classList.remove('active');
+            }
+        });
+
+        Object.values(sections).forEach(sec => sec.classList.add('hidden'));
+        document.getElementById('perfil-battlepass-container').classList.add('hidden');
+
+        if (tabName === 'home') {
+            sections.perfil.classList.remove('hidden');
+            sections.menu.classList.remove('hidden');
+            sections.sos.classList.remove('hidden');
+        } else if (tabName === 'aprender') {
+            sections.modulos.classList.remove('hidden');
+        } else if (tabName === 'desafios') {
+            sections.quiz.classList.remove('hidden');
+            const activeToggle = document.querySelector('.segment-btn.active');
+            const targetAreaId = activeToggle.id === 'toggle-quiz-mode' ? 'quiz-content-area' : (activeToggle.id === 'toggle-game-mode' ? 'game-content-area' : 'arcade-content-area');
+            
+            document.getElementById('quiz-content-area').classList.add('hidden');
+            document.getElementById('game-content-area').classList.add('hidden');
+            document.getElementById('arcade-content-area').classList.add('hidden');
+            document.getElementById(targetAreaId).classList.remove('hidden');
+
+            if (targetAreaId === 'arcade-content-area') {
+                updateArcadeHighscoresUI();
+            }
+        } else if (tabName === 'saude') {
+            sections.mental.classList.remove('hidden');
+            sections.sos.classList.remove('hidden');
+        } else if (tabName === 'perfil') {
+            sections.perfil.classList.remove('hidden');
+            document.getElementById('perfil-battlepass-container').classList.remove('hidden');
+            renderDailyQuestsUI();
+            renderBattlePassUI();
+        }
+
+        Object.values(sections).forEach(sec => {
+            if (!sec.classList.contains('hidden')) {
+                sec.classList.remove('fade-in');
+                void sec.offsetWidth;
+                sec.classList.add('fade-in');
+            }
+        });
+    }
+
+    document.querySelectorAll('.nav-item').forEach(item => {
+        item.addEventListener('click', () => irParaAba(item.getAttribute('data-tab')));
+    });
+
+    document.querySelectorAll('.menu-shortcut').forEach(button => {
+        button.addEventListener('click', () => irParaAba(button.getAttribute('data-target')));
+    });
+
+    document.getElementById('btn-edit-profile-shortcut').addEventListener('click', () => {
+        appFooter.classList.add('hidden');
+        Object.values(sections).forEach(sec => sec.classList.add('hidden'));
+        sectionHome.classList.remove('hidden');
+        homeButtons.classList.add('hidden');
+        profileSetup.classList.remove('hidden');
+        inputUsername.value = state.username;
+        selectedSetupAvatar = state.avatar;
+        document.getElementById('home-avatar').innerText = selectedSetupAvatar;
+        renderSetupAvatarChoices();
+    });
+
+
+    // --- SISTEMA DE NOTIFICAÇÕES (TOAST) ---
+    function showToast(message, type = 'info') {
+        const oldToast = document.querySelector('.toast-container');
+        if (oldToast) oldToast.remove();
+
+        const toast = document.createElement('div');
+        toast.className = `toast-container toast-${type}`;
+        
+        let emoji = '💡';
+        if (type === 'success') emoji = '✅';
+        if (type === 'error') emoji = '⚠️';
+        
+        toast.innerHTML = `<span>${emoji}</span> <span>${message}</span>`;
+        document.body.appendChild(toast);
+
+        void toast.offsetWidth;
+        toast.classList.add('show');
+
+        setTimeout(() => {
+            toast.classList.remove('show');
+            setTimeout(() => toast.remove(), 300);
+        }, 3000);
+    }
+
+
+    // --- SISTEMA DE GAMIFICAÇÃO (XP / LEVEL) ---
+    function addXP(amount) {
+        state.xp += amount;
+        showToast(`+${amount} XP adicionados!`, 'success');
+        
+        if (state.xp >= 100) {
+            state.xp -= 100;
+            state.level += 1;
+            triggerLevelUpModal(state.level);
+        }
+        
+        saveState();
+        updateUIFromState();
+        
+        if (!sections.perfil.classList.contains('hidden') && !document.getElementById('perfil-battlepass-container').classList.contains('hidden')) {
+            renderBattlePassUI();
+        }
+    }
+
+    function triggerLevelUpModal(newLevel) {
+        document.getElementById('new-level-val').innerText = newLevel;
+        const modal = document.getElementById('levelup-modal');
+        modal.classList.remove('hidden');
+        state.streak += 1;
+    }
+
+    document.getElementById('btn-close-levelup').addEventListener('click', () => {
+        document.getElementById('levelup-modal').classList.add('hidden');
+    });
+    document.querySelector('.close-levelup-modal').addEventListener('click', () => {
+        document.getElementById('levelup-modal').classList.add('hidden');
+    });
+
+    function getBadgeName(level) {
+        if (level < 3) return "Iniciante Consciente";
+        if (level < 6) return "Protetor do Cérebro";
+        if (level < 10) return "Defensor da Mente";
+        return "Mestre da Autonomia";
+    }
+
+    function applyTheme(themeKey) {
+        mainAppContainer.classList.remove('theme-glass', 'theme-ocean', 'theme-cyberpunk', 'theme-forest', 'theme-golden');
+        
+        if (themeKey !== 'default') {
+            mainAppContainer.classList.add(`theme-${themeKey}`);
+        }
+        state.activeTheme = themeKey;
+        saveState();
+    }
+
+    function updateUIFromState() {
+        headerWelcome.innerText = `Olá, ${state.username}! 👋`;
+        userAvatarDisp.innerText = state.avatar;
+        userBadge.innerText = getBadgeName(state.level);
+        userLevelEl.innerText = state.level;
+        xpTextEl.innerText = `${state.xp} / 100 XP`;
+        progressEl.style.width = `${state.xp}%`;
+        streakTextEl.innerHTML = `🔥 ${state.streak} dias de aprendizado`;
+        
+        applyTheme(state.activeTheme);
+        renderMoodHistory();
+        updateArcadeHighscoresUI();
+    }
+
+    function updateArcadeHighscoresUI() {
+        document.getElementById('snake-highscore').innerText = state.snakeHighscore || 0;
+        document.getElementById('catcher-highscore').innerText = state.catcherHighscore || 0;
+        document.getElementById('surfer-highscore').innerText = state.surferHighscore || 0;
+        document.getElementById('slicer-highscore').innerText = state.slicerHighscore || 0;
+    }
+
+
+    // --- MISSÕES DIÁRIAS ---
+    function completeQuest(questKey, xpAmount, questName) {
+        if (state.dailyQuests[questKey] === true) return;
+
+        state.dailyQuests[questKey] = true;
+        saveState();
+        showToast(`Missão Concluída: ${questName}!`, 'success');
+        addXP(xpAmount);
+        
+        if (!document.getElementById('perfil-battlepass-container').classList.contains('hidden')) {
+            renderDailyQuestsUI();
+        }
+    }
+
+    function renderDailyQuestsUI() {
+        const quests = [
+            { key: 'moodLogged', id: 'quest-mood', title: 'Registrar Humor' },
+            { key: 'quizDone', id: 'quest-quiz', title: 'Responder ao Quiz' },
+            { key: 'snakeDone', id: 'quest-snake', title: 'Fazer 50+ pts na Cobrinha' },
+            { key: 'catcherDone', id: 'quest-catcher', title: 'Fazer 50+ pts no Coletor' }
+        ];
+
+        quests.forEach(q => {
+            const el = document.getElementById(q.id);
+            const statusIcon = el.querySelector('.mission-status-icon');
+            
+            if (state.dailyQuests[q.key] === true) {
+                el.classList.add('completed');
+                statusIcon.innerHTML = '✅';
+            } else {
+                el.classList.remove('completed');
+                statusIcon.innerHTML = '⬜';
+            }
+        });
+    }
+
+
+    // --- RENDEREZAR PASSE DA MENTE (BATTLE PASS) ---
+    function renderBattlePassUI() {
+        const container = document.getElementById('battlepass-tiers-container');
+        container.innerHTML = '';
+
+        bpRewards.forEach(item => {
+            const div = document.createElement('div');
+            div.className = 'bp-tier-item';
+            
+            const isUnlocked = state.level >= item.level;
+            const isClaimed = state.claimedTiers.includes(item.tier);
+            
+            let emojiIcon = '🎁';
+            if (item.type === 'avatar') emojiIcon = item.item;
+            if (item.type === 'theme') {
+                if (item.item === 'glass') emojiIcon = '💎';
+                if (item.item === 'ocean') emojiIcon = '🌊';
+                if (item.item === 'cyberpunk') emojiIcon = '🔮';
+                if (item.item === 'forest') emojiIcon = '🌲';
+                if (item.item === 'golden') emojiIcon = '👑';
+            }
+
+            let isEquipped = false;
+            if (item.type === 'avatar' && state.avatar === item.item) isEquipped = true;
+            if (item.type === 'theme' && state.activeTheme === item.item) isEquipped = true;
+
+            let buttonHTML = '';
+            if (!isUnlocked) {
+                buttonHTML = `<button class="bp-btn bp-btn-locked" disabled>🔒 Nível ${item.level}</button>`;
+                div.classList.add('bp-locked');
+            } else if (!isClaimed) {
+                buttonHTML = `<button class="bp-btn bp-btn-claim" onclick="claimBattlePassReward(${item.tier})">Resgatar</button>`;
+                div.classList.add('bp-claimable');
+            } else if (isEquipped) {
+                buttonHTML = `<button class="bp-btn bp-btn-equipped" disabled>Equipado</button>`;
+                div.classList.add('bp-equipped');
+            } else {
+                buttonHTML = `<button class="bp-btn bp-btn-equip" onclick="equipBattlePassReward(${item.tier})">Equipar</button>`;
+                div.classList.add('bp-claimed');
+            }
+
+            div.innerHTML = `
+                <div class="bp-tier-badge">Tier ${item.tier}</div>
+                <div class="bp-reward-visual">${emojiIcon}</div>
+                <div class="bp-reward-info">
+                    <span class="bp-reward-name">${item.label}</span>
+                    <span class="bp-reward-type">${item.type === 'avatar' ? 'Ícone de Avatar' : 'Estilo Visual HUD'}</span>
+                </div>
+                <div class="bp-reward-action">
+                    ${buttonHTML}
+                </div>
+            `;
+            container.appendChild(div);
+        });
+    }
+
+    window.claimBattlePassReward = function(tierIndex) {
+        const reward = bpRewards.find(r => r.tier === tierIndex);
+        if (!reward) return;
+
+        if (state.level < reward.level) {
+            showToast('Nível insuficiente!', 'error');
+            return;
+        }
+
+        if (state.claimedTiers.includes(tierIndex)) {
+            showToast('Você já resgatou este item!', 'error');
+            return;
+        }
+
+        state.claimedTiers.push(tierIndex);
+        
+        if (reward.type === 'avatar') {
+            if (!state.unlockedAvatars.includes(reward.item)) {
+                state.unlockedAvatars.push(reward.item);
+            }
+            state.avatar = reward.item;
+        } else if (reward.type === 'theme') {
+            if (!state.unlockedThemes.includes(reward.item)) {
+                state.unlockedThemes.push(reward.item);
+            }
+            state.activeTheme = reward.item;
+        }
+
+        saveState();
+        updateUIFromState();
+        renderBattlePassUI();
+        
+        showToast(`Excelente! Você resgatou e equipou: ${reward.label}! 🎉`, 'success');
+    };
+
+    window.equipBattlePassReward = function(tierIndex) {
+        const reward = bpRewards.find(r => r.tier === tierIndex);
+        if (!reward) return;
+
+        if (!state.claimedTiers.includes(tierIndex)) {
+            showToast('Resgate o item primeiro!', 'error');
+            return;
+        }
+
+        if (reward.type === 'avatar') {
+            state.avatar = reward.item;
+            showToast(`Avatar alterado para ${reward.item}!`, 'success');
+        } else if (reward.type === 'theme') {
+            applyTheme(reward.item);
+            showToast(`Tema visual alterado!`, 'success');
+        }
+
+        saveState();
+        updateUIFromState();
+        renderBattlePassUI();
+    };
+
+
+    // --- SISTEMA DE QUIZ DINÂMICO ---
+    const quizQuestionText = document.getElementById('quiz-question-text');
+    const quizOptionsContainer = document.getElementById('quiz-options-container');
+    const quizFeedback = document.getElementById('quiz-feedback');
+    const btnNextQuiz = document.getElementById('btn-next-quiz');
+
+    function selectQuizQuestion() {
+        if (state.quizCompletedIndices.length >= quizQuestions.length) {
+            state.quizCompletedIndices = [];
+        }
+        
+        let index = currentQuestionIndex;
+        for (let i = 0; i < quizQuestions.length; i++) {
+            if (!state.quizCompletedIndices.includes(i)) {
+                index = i;
+                break;
+            }
+        }
+        currentQuestionIndex = index;
+        loadQuizQuestion(currentQuestionIndex);
+    }
+
+    function loadQuizQuestion(index) {
+        answeredCurrent = false;
+        quizFeedback.style.display = 'none';
+        btnNextQuiz.classList.add('hidden');
+        
+        const q = quizQuestions[index];
+        quizQuestionText.innerText = q.question;
+        quizOptionsContainer.innerHTML = '';
+
+        q.options.forEach(opt => {
+            const btn = document.createElement('button');
+            btn.className = 'quiz-option';
+            btn.innerText = opt.text;
+            btn.addEventListener('click', () => handleQuizAnswer(btn, opt.correct));
+            quizOptionsContainer.appendChild(btn);
+        });
+    }
+
+    function handleQuizAnswer(selectedBtn, isCorrect) {
+        if (answeredCurrent) return;
+        answeredCurrent = true;
+
+        document.querySelectorAll('.quiz-option').forEach(btn => {
+            btn.style.cursor = 'default';
+        });
+
+        if (isCorrect) {
+            selectedBtn.classList.add('selected-correct');
+            quizFeedback.className = 'quiz-feedback success';
+            quizFeedback.innerHTML = '🎉 <strong>Correto!</strong> Você demonstrou conhecimento científico. Saber os riscos ajuda a manter o controle das suas escolhas.';
+            
+            if (!state.quizCompletedIndices.includes(currentQuestionIndex)) {
+                state.quizCompletedIndices.push(currentQuestionIndex);
+            }
+            
+            addXP(20);
+            completeQuest('quizDone', 20, 'Responder ao Quiz');
+            btnNextQuiz.classList.remove('hidden');
+        } else {
+            selectedBtn.classList.add('selected-wrong');
+            quizFeedback.className = 'quiz-feedback error';
+            quizFeedback.innerHTML = '⚠️ <strong>Pense melhor!</strong> Essa opção tem riscos ao organismo ou enfraquece sua autonomia. Tente outra vez!';
+            answeredCurrent = false;
+        }
+    }
+
+    btnNextQuiz.addEventListener('click', () => {
+        currentQuestionIndex = (currentQuestionIndex + 1) % quizQuestions.length;
+        loadQuizQuestion(currentQuestionIndex);
+    });
+
+
+    // --- JOGO DE ESCOLHAS (CENÁRIOS DE DECISÃO) ---
+    let gameHealth = 100;
+    let gameFocus = 100;
+    let gameCurrentNode = 'start';
+
+    const gameText = document.getElementById('game-text');
+    const gameOptions = document.getElementById('game-options');
+    const btnRestartGame = document.getElementById('btn-restart-game');
+    const gameHealthEl = document.getElementById('game-health');
+    const gameFocusEl = document.getElementById('game-focus');
+    const gameHealthBar = document.getElementById('game-health-bar');
+    const gameFocusBar = document.getElementById('game-focus-bar');
+
+    function startChoiceGame() {
+        gameHealth = 100;
+        gameFocus = 100;
+        gameCurrentNode = 'start';
+        btnRestartGame.classList.add('hidden');
+        renderGameNode(gameCurrentNode);
+    }
+
+    function renderGameNode(nodeKey) {
+        const node = gameStories[nodeKey];
+        gameText.innerHTML = node.text;
+        gameOptions.innerHTML = '';
+        
+        gameHealthEl.innerText = `${gameHealth}%`;
+        gameFocusEl.innerText = `${gameFocus}%`;
+        gameHealthBar.style.width = `${gameHealth}%`;
+        gameFocusBar.style.width = `${gameFocus}%`;
+
+        gameHealthBar.style.background = gameHealth > 50 ? '#22c55e' : (gameHealth > 25 ? '#eab308' : '#ef4444');
+        gameFocusBar.style.background = gameFocus > 50 ? '#2563eb' : (gameFocus > 25 ? '#a855f7' : '#ef4444');
+
+        if (node.options.length === 0) {
+            btnRestartGame.classList.remove('hidden');
+            if (nodeKey === 'game_win_healthy') {
+                addXP(30);
+            } else {
+                addXP(10);
+            }
+            return;
+        }
+
+        node.options.forEach(opt => {
+            const btn = document.createElement('button');
+            btn.className = 'game-choice-btn';
+            btn.innerText = opt.text;
+            btn.style.width = '100%';
+            btn.style.padding = '12px';
+            btn.style.marginTop = '10px';
+            btn.style.borderRadius = '12px';
+            btn.style.background = '#2563eb';
+            btn.style.border = 'none';
+            btn.style.color = 'white';
+            btn.style.fontSize = '14px';
+            btn.style.cursor = 'pointer';
+            
+            btn.addEventListener('click', () => {
+                if (opt.toast) {
+                    showToast(opt.toast, opt.health < 0 ? 'error' : 'success');
+                }
+                gameHealth = Math.max(0, Math.min(100, gameHealth + opt.health));
+                gameFocus = Math.max(0, Math.min(100, gameFocus + opt.focus));
+                gameCurrentNode = opt.next;
+                renderGameNode(gameCurrentNode);
+            });
+            gameOptions.appendChild(btn);
+        });
+    }
+
+    btnRestartGame.addEventListener('click', () => {
+        startChoiceGame();
+    });
+
+
+    // --- ARCADE GAME ENGINES (SNAKE, CATCHER, SURFER, SLICER) ---
+    const canvas = document.getElementById('arcade-canvas');
+    const ctx = canvas.getContext('2d');
+    const gameOverOverlay = document.getElementById('game-over-overlay');
+    const gameOverTitle = document.getElementById('game-over-title');
+    const gameOverReason = document.getElementById('game-over-reason');
+    const gameFinalScore = document.getElementById('game-final-score');
+    const gameXpRewarded = document.getElementById('game-xp-rewarded');
+    const scoreValEl = document.getElementById('game-score-val');
+
+    let activeArcadeGame = null;
+    let arcadeScore = 0;
+    let isArcadeGameOver = false;
+    let loopId = null;
+    let lastTime = 0;
+
+    // SNAKE VARIABLES
+    let snake = [];
+    let snakeDir = { x: 1, y: 0 };
+    let snakeNextDir = { x: 1, y: 0 };
+    let snakeFood = { x: 0, y: 0, emoji: '🍎' };
+    let snakeObstacles = [];
+    const snakeGrid = 16;
+    let snakeTickRate = 140;
+    let snakeAccumulator = 0;
+
+    // CATCHER VARIABLES
+    let playerX = 160;
+    const playerWidth = 46;
+    const playerHeight = 20;
+    let catcherItems = [];
+    let catcherLives = 3;
+    let catcherSpawnTimer = 0;
+    let catcherSpeedMultiplier = 1;
+    let keyState = { left: false, right: false };
+
+    // SURFER (SUBWAY SURF STYLE) VARIABLES
+    let surferLane = 1; // 0: Left, 1: Center, 2: Right
+    let surferTargetX = 160; // Para interpolação suave
+    let surferPlayerX = 160;
+    const surferLanesX = [53, 160, 267]; // Coordenadas X das faixas
+    let surferObstacles = [];
+    let surferSpawnTimer = 0;
+    let surferSpeed = 3;
+    let surferScrollOffset = 0;
+
+    // SLICER (FRUIT NINJA STYLE) VARIABLES
+    let slicerItems = [];
+    let slicerLives = 3;
+    let slicerSpawnTimer = 0;
+    let isSlicerDrawing = false;
+    let slicerSwipePoints = [];
+    let slicerSlashParticles = [];
+
+    const goodEmojis = ['🍎', '📚', '💧', '🧘', '🧠', '🍉', '🌱'];
+    const badEmojis = ['💨', '🍺', '🚬'];
+
+    function startArcadeGame(gameKey) {
+        stopAllArcadeGames();
+        activeArcadeGame = gameKey;
+        arcadeScore = 0;
+        isArcadeGameOver = false;
+        scoreValEl.innerText = '0';
+        gameOverOverlay.classList.add('hidden');
+        document.getElementById('hud-stats-area').style.display = 'block';
+
+        document.getElementById('controls-snake').classList.add('hidden');
+        document.getElementById('controls-catcher').classList.add('hidden');
+        document.getElementById('control-hint-text').innerText = "No PC, use as setas do teclado para jogar!";
+
+        // Resetar listeners do slicer
+        canvas.removeEventListener('mousedown', handleSlicerMouseDown);
+        canvas.removeEventListener('mousemove', handleSlicerMouseMove);
+        window.removeEventListener('mouseup', handleSlicerMouseUp);
+        canvas.removeEventListener('touchstart', handleSlicerTouchStart);
+        canvas.removeEventListener('touchmove', handleSlicerTouchMove);
+        window.removeEventListener('touchend', handleSlicerTouchEnd);
+
+        if (gameKey === 'snake') {
+            document.getElementById('controls-snake').classList.remove('hidden');
+            initSnakeGame();
+        } else if (gameKey === 'catcher') {
+            document.getElementById('controls-catcher').classList.remove('hidden');
+            initCatcherGame();
+        } else if (gameKey === 'surfer') {
+            document.getElementById('controls-catcher').classList.remove('hidden'); // Reutiliza Left/Right
+            document.getElementById('control-hint-text').innerText = "Use setas Esquerda/Direita para mudar de faixa!";
+            initSurferGame();
+        } else if (gameKey === 'slicer') {
+            document.getElementById('control-hint-text').innerText = "Arraste o mouse/dedo para CORTAR as toxinas (💨/🍺/🚬) e deixe neurônios/frutas passarem!";
+            initSlicerGame();
+            
+            // Ligar listeners do Canvas para Slicing
+            canvas.addEventListener('mousedown', handleSlicerMouseDown);
+            canvas.addEventListener('mousemove', handleSlicerMouseMove);
+            window.addEventListener('mouseup', handleSlicerMouseUp);
+            canvas.addEventListener('touchstart', handleSlicerTouchStart);
+            canvas.addEventListener('touchmove', handleSlicerTouchMove);
+            window.addEventListener('touchend', handleSlicerTouchEnd);
+        }
+
+        lastTime = performance.now();
+        loopId = requestAnimationFrame(gameLoop);
+    }
+
+    function stopAllArcadeGames() {
+        if (loopId) {
+            cancelAnimationFrame(loopId);
+            loopId = null;
+        }
+        
+        // Desligar bindings do canvas
+        canvas.removeEventListener('mousedown', handleSlicerMouseDown);
+        canvas.removeEventListener('mousemove', handleSlicerMouseMove);
+        window.removeEventListener('mouseup', handleSlicerMouseUp);
+        canvas.removeEventListener('touchstart', handleSlicerTouchStart);
+        canvas.removeEventListener('touchmove', handleSlicerTouchMove);
+        window.removeEventListener('touchend', handleSlicerTouchEnd);
+
+        activeArcadeGame = null;
+    }
+
+    // --- COBRINHA INIT ---
+    function initSnakeGame() {
+        snake = [
+            { x: 10, y: 7 },
+            { x: 9, y: 7 },
+            { x: 8, y: 7 }
+        ];
+        snakeDir = { x: 1, y: 0 };
+        snakeNextDir = { x: 1, y: 0 };
+        snakeObstacles = [];
+        spawnSnakeFood();
+        snakeTickRate = 150;
+        snakeAccumulator = 0;
+    }
+
+    function spawnSnakeFood() {
+        let valid = false;
+        let rx, ry;
+        while (!valid) {
+            rx = Math.floor(Math.random() * 20);
+            ry = Math.floor(Math.random() * 15);
+            valid = true;
+            for (let part of snake) {
+                if (part.x === rx && part.y === ry) { valid = false; break; }
+            }
+            for (let obs of snakeObstacles) {
+                if (obs.x === rx && obs.y === ry) { valid = false; break; }
+            }
+        }
+        const emoji = goodEmojis[Math.floor(Math.random() * goodEmojis.length)];
+        snakeFood = { x: rx, y: ry, emoji: emoji };
+    }
+
+    function spawnSnakeObstacle() {
+        let valid = false;
+        let rx, ry;
+        while (!valid) {
+            rx = Math.floor(Math.random() * 20);
+            ry = Math.floor(Math.random() * 15);
+            valid = true;
+            if (Math.abs(rx - snake[0].x) < 3 && Math.abs(ry - snake[0].y) < 3) valid = false;
+            for (let part of snake) {
+                if (part.x === rx && part.y === ry) valid = false;
+            }
+            if (snakeFood.x === rx && snakeFood.y === ry) valid = false;
+            for (let obs of snakeObstacles) {
+                if (obs.x === rx && obs.y === ry) valid = false;
+            }
+        }
+        const emoji = badEmojis[Math.floor(Math.random() * badEmojis.length)];
+        snakeObstacles.push({ x: rx, y: ry, emoji: emoji });
+    }
+
+    // --- COLETOR INIT ---
+    function initCatcherGame() {
+        playerX = 160;
+        catcherItems = [];
+        catcherLives = 3;
+        catcherSpawnTimer = 0;
+        catcherSpeedMultiplier = 1.0;
+        keyState.left = false;
+        keyState.right = false;
+    }
+
+    function spawnCatcherItem() {
+        const x = 15 + Math.random() * 290;
+        const isBad = Math.random() < 0.35;
+        const emoji = isBad 
+            ? badEmojis[Math.floor(Math.random() * badEmojis.length)]
+            : goodEmojis[Math.floor(Math.random() * goodEmojis.length)];
+
+        catcherItems.push({
+            x: x,
+            y: -15,
+            emoji: emoji,
+            isBad: isBad,
+            speed: (1.5 + Math.random() * 1.5) * catcherSpeedMultiplier
+        });
+    }
+
+    // --- CORRIDA MENTAL (RUNNER) INIT ---
+    function initSurferGame() {
+        surferLane = 1;
+        surferPlayerX = 160;
+        surferTargetX = 160;
+        surferObstacles = [];
+        surferSpawnTimer = 0;
+        surferSpeed = 2.5;
+        surferScrollOffset = 0;
+        keyState.left = false;
+        keyState.right = false;
+    }
+
+    function spawnSurferObstacle() {
+        const lane = Math.floor(Math.random() * 3);
+        const isBad = Math.random() < 0.45; // 45% de chance de obstáculo
+        const emoji = isBad
+            ? badEmojis[Math.floor(Math.random() * badEmojis.length)]
+            : goodEmojis[Math.floor(Math.random() * goodEmojis.length)];
+
+        surferObstacles.push({
+            lane: lane,
+            y: -25,
+            emoji: emoji,
+            isBad: isBad
+        });
+    }
+
+    // --- CORTADOR DE TOXINAS (SLICER) INIT ---
+    function initSlicerGame() {
+        slicerItems = [];
+        slicerLives = 3;
+        slicerSpawnTimer = 0;
+        isSlicerDrawing = false;
+        slicerSwipePoints = [];
+        slicerSlashParticles = [];
+    }
+
+    function spawnSlicerItem() {
+        const rx = 50 + Math.random() * 220;
+        const isBad = Math.random() < 0.45; // 45% de toxinas
+        const emoji = isBad
+            ? badEmojis[Math.floor(Math.random() * badEmojis.length)]
+            : goodEmojis[Math.floor(Math.random() * goodEmojis.length)];
+
+        slicerItems.push({
+            x: rx,
+            y: 250,
+            vx: -1.2 + Math.random() * 2.4,
+            vy: -7.0 - Math.random() * 2.0, // Impulso para cima
+            gravity: 0.17,
+            emoji: emoji,
+            isBad: isBad,
+            sliced: false,
+            radius: 18,
+            rotation: Math.random() * Math.PI,
+            rotSpeed: -0.05 + Math.random() * 0.1
+        });
+    }
+
+    function spawnSlashParticles(x, y, color = '#ec4899') {
+        for (let i = 0; i < 8; i++) {
+            slicerSlashParticles.push({
+                x: x,
+                y: y,
+                vx: -2 + Math.random() * 4,
+                vy: -2 + Math.random() * 4,
+                life: 1.0,
+                decay: 0.05 + Math.random() * 0.05,
+                color: color
+            });
+        }
+    }
+
+
+    // --- GAME LOOP CENTRAL ---
+    function gameLoop(time) {
+        if (!activeArcadeGame || isArcadeGameOver) return;
+
+        const dt = time - lastTime;
+        lastTime = time;
+
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        if (activeArcadeGame === 'snake') {
+            updateSnake(dt);
+            drawSnake();
+        } else if (activeArcadeGame === 'catcher') {
+            updateCatcher(dt);
+            drawCatcher();
+        } else if (activeArcadeGame === 'surfer') {
+            updateSurfer(dt);
+            drawSurfer();
+        } else if (activeArcadeGame === 'slicer') {
+            updateSlicer(dt);
+            drawSlicer();
+        }
+
+        loopId = requestAnimationFrame(gameLoop);
+    }
+
+    // --- COBRINHA ENGINE ---
+    function updateSnake(dt) {
+        snakeAccumulator += dt;
+        if (snakeAccumulator < snakeTickRate) return;
+        snakeAccumulator -= snakeTickRate;
+
+        snakeDir = snakeNextDir;
+        const head = { x: snake[0].x + snakeDir.x, y: snake[0].y + snakeDir.y };
+
+        if (head.x < 0 || head.x >= 20 || head.y < 0 || head.y >= 15) {
+            triggerArcadeGameOver("Você saiu do cérebro (bateu no muro)!");
+            return;
+        }
+
+        for (let part of snake) {
+            if (part.x === head.x && part.y === head.y) {
+                triggerArcadeGameOver("Autocolisão! Concentre-se!");
+                return;
+            }
+        }
+
+        for (let obs of snakeObstacles) {
+            if (obs.x === head.x && obs.y === head.y) {
+                triggerArcadeGameOver(`Você bateu em substância nociva (${obs.emoji})!`);
+                return;
+            }
+        }
+
+        snake.unshift(head);
+
+        if (head.x === snakeFood.x && head.y === snakeFood.y) {
+            arcadeScore += 10;
+            scoreValEl.innerText = arcadeScore;
+            
+            showToast(`Consumiu hábito saudável! +10 pontos`, 'success');
+            
+            if (arcadeScore >= 50) {
+                completeQuest('snakeDone', 25, 'Fazer 50+ pts na Cobrinha');
+            }
+
+            if (arcadeScore % 20 === 0) {
+                spawnSnakeObstacle();
+            }
+            
+            if (snakeTickRate > 80) {
+                snakeTickRate -= 4;
+            }
+
+            spawnSnakeFood();
+        } else {
+            snake.pop();
+        }
+    }
+
+    function drawSnake() {
+        ctx.fillStyle = '#0f172a';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        
+        ctx.strokeStyle = '#1e293b';
+        ctx.lineWidth = 0.5;
+        for (let x = 0; x <= canvas.width; x += snakeGrid) {
+            ctx.beginPath();
+            ctx.moveTo(x, 0); ctx.lineTo(x, canvas.height); ctx.stroke();
+        }
+        for (let y = 0; y <= canvas.height; y += snakeGrid) {
+            ctx.beginPath();
+            ctx.moveTo(0, y); ctx.lineTo(canvas.width, y); ctx.stroke();
+        }
+
+        ctx.fillStyle = '#4ade80';
+        for (let i = 1; i < snake.length; i++) {
+            ctx.beginPath();
+            ctx.roundRect(snake[i].x * snakeGrid + 1, snake[i].y * snakeGrid + 1, snakeGrid - 2, snakeGrid - 2, 4);
+            ctx.fill();
+        }
+
+        ctx.fillStyle = '#22c55e';
+        ctx.beginPath();
+        ctx.roundRect(snake[0].x * snakeGrid, snake[0].y * snakeGrid, snakeGrid, snakeGrid, 6);
+        ctx.fill();
+        
+        ctx.fillStyle = '#ffffff';
+        let ox = snake[0].x * snakeGrid + 8;
+        let oy = snake[0].y * snakeGrid + 8;
+        if (snakeDir.x === 1) { ox += 4; }
+        else if (snakeDir.x === -1) { ox -= 4; }
+        else if (snakeDir.y === 1) { oy += 4; }
+        else if (snakeDir.y === -1) { oy -= 4; }
+        ctx.beginPath();
+        ctx.arc(ox, oy, 3, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.font = "13px Outfit";
+        ctx.textBaseline = "middle";
+        ctx.textAlign = "center";
+        ctx.fillText(snakeFood.emoji, snakeFood.x * snakeGrid + snakeGrid / 2, snakeFood.y * snakeGrid + snakeGrid / 2 + 1);
+
+        snakeObstacles.forEach(obs => {
+            ctx.fillText(obs.emoji, obs.x * snakeGrid + snakeGrid / 2, obs.y * snakeGrid + snakeGrid / 2 + 1);
+        });
+    }
+
+    // --- COLETOR ENGINE ---
+    function updateCatcher(dt) {
+        const speed = 0.25 * dt;
+        if (keyState.left) playerX -= speed;
+        if (keyState.right) playerX += speed;
+
+        playerX = Math.max(playerWidth / 2, Math.min(canvas.width - playerWidth / 2, playerX));
+
+        catcherSpawnTimer += dt;
+        const spawnDelay = 1300 / catcherSpeedMultiplier;
+        if (catcherSpawnTimer >= spawnDelay) {
+            catcherSpawnTimer = 0;
+            spawnCatcherItem();
+        }
+
+        for (let i = catcherItems.length - 1; i >= 0; i--) {
+            const item = catcherItems[i];
+            item.y += item.speed * (dt / 16.66);
+
+            const py = 210;
+            if (item.y >= py - 8 && item.y <= py + 12) {
+                if (Math.abs(item.x - playerX) <= (playerWidth / 2 + 6)) {
+                    if (item.isBad) {
+                        catcherLives--;
+                        showToast(`Cuidado! Absorveu substância tóxica ${item.emoji}!`, 'error');
+                        if (catcherLives <= 0) {
+                            triggerArcadeGameOver("Seu escudo mental zerou!");
+                            return;
+                        }
+                    } else {
+                        arcadeScore += 10;
+                        scoreValEl.innerText = arcadeScore;
+                        showToast(`Capturou ${item.emoji}! +10 pontos`, 'success');
+                        
+                        if (arcadeScore >= 50) {
+                            completeQuest('catcherDone', 25, 'Fazer 50+ pts no Coletor');
+                        }
+                        catcherSpeedMultiplier = 1.0 + (arcadeScore / 150);
+                    }
+                    catcherItems.splice(i, 1);
+                    continue;
+                }
+            }
+
+            if (item.y > canvas.height + 15) {
+                catcherItems.splice(i, 1);
+            }
+        }
+    }
+
+    function drawCatcher() {
+        ctx.fillStyle = '#0f172a';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        ctx.strokeStyle = '#1e293b';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(0, 215); ctx.lineTo(canvas.width, 215); ctx.stroke();
+
+        ctx.textBaseline = "middle";
+        ctx.textAlign = "center";
+        catcherItems.forEach(item => {
+            ctx.font = item.isBad ? "20px Arial" : "18px Arial";
+            ctx.fillText(item.emoji, item.x, item.y);
+        });
+
+        const py = 210;
+        ctx.fillStyle = '#2563eb';
+        ctx.beginPath();
+        ctx.roundRect(playerX - playerWidth/2, py, playerWidth, playerHeight, 10);
+        ctx.fill();
+        ctx.strokeStyle = '#60a5fa';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        ctx.fillStyle = '#ffffff';
+        ctx.font = "14px Arial";
+        ctx.fillText("🛡️", playerX, py + 10);
+
+        ctx.fillStyle = '#ffffff';
+        ctx.font = "12px Outfit";
+        ctx.textAlign = "left";
+        ctx.fillText(`Escudos: ${'❤️'.repeat(catcherLives)}`, 10, 20);
+    }
+
+    // --- CORRIDA MENTAL (RUNNER) ENGINE ---
+    function updateSurfer(dt) {
+        // Interpolação suave do movimento do jogador
+        surferTargetX = surferLanesX[surferLane];
+        surferPlayerX += (surferTargetX - surferPlayerX) * 0.22;
+
+        // Rolar o cenário de fundo
+        surferScrollOffset += surferSpeed * (dt / 16.66);
+        if (surferScrollOffset >= 30) surferScrollOffset = 0;
+
+        // Spawn de obstáculos
+        surferSpawnTimer += dt;
+        const delay = 1200 / (1 + arcadeScore / 250);
+        if (surferSpawnTimer >= delay) {
+            surferSpawnTimer = 0;
+            spawnSurferObstacle();
+        }
+
+        // Mover obstáculos e checar colisão
+        for (let i = surferObstacles.length - 1; i >= 0; i--) {
+            const obs = surferObstacles[i];
+            obs.y += surferSpeed * (dt / 16.66);
+
+            const py = 190;
+            // Colisão de Y
+            if (obs.y >= py - 12 && obs.y <= py + 12) {
+                // Checar se o jogador está na mesma faixa
+                const obsLaneX = surferLanesX[obs.lane];
+                if (Math.abs(surferPlayerX - obsLaneX) < 18) {
+                    // Colisão!
+                    if (obs.isBad) {
+                        triggerArcadeGameOver(`Você bateu em ${obs.emoji}!`);
+                        return;
+                    } else {
+                        // Coleta boa
+                        arcadeScore += 10;
+                        scoreValEl.innerText = arcadeScore;
+                        showToast(`Coletou ${obs.emoji}! +10 pontos`, 'success');
+                        
+                        // Aumentar velocidade
+                        surferSpeed = 2.5 + (arcadeScore / 180);
+                    }
+                    surferObstacles.splice(i, 1);
+                    continue;
+                }
+            }
+
+            // Excluir fora da tela
+            if (obs.y > canvas.height + 25) {
+                surferObstacles.splice(i, 1);
+            }
+        }
+    }
+
+    function drawSurfer() {
+        // Céu e Pista
+        ctx.fillStyle = '#0f172a';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        // Desenhar 3 faixas delimitadoras da estrada
+        ctx.strokeStyle = '#334155';
+        ctx.lineWidth = 3;
+        
+        // Pista esquerda/meio
+        ctx.beginPath();
+        ctx.moveTo(106, 0); ctx.lineTo(106, canvas.height);
+        ctx.stroke();
+
+        // Pista meio/direita
+        ctx.beginPath();
+        ctx.moveTo(213, 0); ctx.lineTo(213, canvas.height);
+        ctx.stroke();
+
+        // Linhas de perspectiva pontilhadas rolando
+        ctx.strokeStyle = '#2563eb';
+        ctx.lineWidth = 2;
+        ctx.setLineDash([12, 18]);
+        ctx.lineDashOffset = -surferScrollOffset;
+        
+        ctx.beginPath();
+        ctx.moveTo(106, 0); ctx.lineTo(106, canvas.height);
+        ctx.moveTo(213, 0); ctx.lineTo(213, canvas.height);
+        ctx.stroke();
+        
+        ctx.setLineDash([]); // Limpar pontilhado
+
+        // Desenhar obstáculos / colecionáveis
+        ctx.textBaseline = "middle";
+        ctx.textAlign = "center";
+        surferObstacles.forEach(obs => {
+            const rx = surferLanesX[obs.lane];
+            ctx.font = obs.isBad ? "22px Arial" : "18px Arial";
+            ctx.fillText(obs.emoji, rx, obs.y);
+        });
+
+        // Desenhar Jogador
+        const py = 190;
+        // Desenhar aura neon
+        ctx.fillStyle = '#22c55e';
+        ctx.shadowColor = '#4ade80';
+        ctx.shadowBlur = 10;
+        ctx.beginPath();
+        ctx.arc(surferPlayerX, py + 12, 10, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.shadowBlur = 0; // Limpar sombra
+
+        // Emojinho do avatar do player correndo
+        ctx.font = "24px Arial";
+        ctx.fillText(state.avatar, surferPlayerX, py);
+    }
+
+    // --- CORTADOR DE TOXINAS (SLICER) ENGINE ---
+    function updateSlicer(dt) {
+        // Spawn de frutas
+        slicerSpawnTimer += dt;
+        const delay = 1400 / (1 + arcadeScore / 300);
+        if (slicerSpawnTimer >= delay) {
+            slicerSpawnTimer = 0;
+            spawnSlicerItem();
+        }
+
+        // Mover itens e física de gravidade
+        for (let i = slicerItems.length - 1; i >= 0; i--) {
+            const item = slicerItems[i];
+            item.vy += item.gravity * (dt / 16.66);
+            item.x += item.vx * (dt / 16.66);
+            item.y += item.vy * (dt / 16.66);
+            item.rotation += item.rotSpeed;
+
+            // Verificar se caiu da tela sem corte
+            if (item.y > 265 && item.vy > 0) {
+                if (item.isBad && !item.sliced) {
+                    // Perde vida por deixar toxina escapar
+                    slicerLives--;
+                    showToast(`Toxina escapou! ${item.emoji} contaminou a mente!`, 'error');
+                    if (slicerLives <= 0) {
+                        triggerArcadeGameOver("Mente contaminada pelas toxinas!");
+                        return;
+                    }
+                }
+                slicerItems.splice(i, 1);
+                continue;
+            }
+
+            // Verificar corte por swipe
+            if (isSlicerDrawing && slicerSwipePoints.length > 0 && !item.sliced) {
+                // Checar colisão com os últimos pontos do swipe
+                const lastPoint = slicerSwipePoints[slicerSwipePoints.length - 1];
+                const dx = item.x - lastPoint.x;
+                const dy = item.y - lastPoint.y;
+                const distance = Math.sqrt(dx * dx + dy * dy);
+
+                if (distance < (item.radius + 15)) {
+                    // CORTOU!
+                    item.sliced = true;
+                    if (item.isBad) {
+                        arcadeScore += 10;
+                        scoreValEl.innerText = arcadeScore;
+                        showToast(`Cortou toxina! +10 pontos`, 'success');
+                        spawnSlashParticles(item.x, item.y, '#ec4899');
+                    } else {
+                        // Erro: Cortou item saudável!
+                        slicerLives--;
+                        showToast(`Erro! Você cortou ${item.emoji} (item saudável)!`, 'error');
+                        spawnSlashParticles(item.x, item.y, '#22c55e');
+                        if (slicerLives <= 0) {
+                            triggerArcadeGameOver("Você destruiu sua própria mente saudável!");
+                            return;
+                        }
+                    }
+                }
+            }
+        }
+
+        // Mover partículas
+        for (let i = slicerSlashParticles.length - 1; i >= 0; i--) {
+            const p = slicerSlashParticles[i];
+            p.x += p.vx;
+            p.y += p.vy;
+            p.life -= p.decay;
+            if (p.life <= 0) {
+                slicerSlashParticles.splice(i, 1);
+            }
+        }
+    }
+
+    function drawSlicer() {
+        // Fundo
+        ctx.fillStyle = '#0f172a';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        // Desenhar itens
+        ctx.textBaseline = "middle";
+        ctx.textAlign = "center";
+        slicerItems.forEach(item => {
+            ctx.save();
+            ctx.translate(item.x, item.y);
+            ctx.rotate(item.rotation);
+
+            if (item.sliced) {
+                // Efeito visual de cortado (desenhar duas metades separadas)
+                ctx.font = "14px Arial";
+                ctx.fillText(item.emoji, -8, -4);
+                ctx.fillText(item.emoji, 8, 4);
+            } else {
+                ctx.font = "24px Arial";
+                ctx.fillText(item.emoji, 0, 0);
+            }
+            ctx.restore();
+        });
+
+        // Desenhar partículas
+        slicerSlashParticles.forEach(p => {
+            ctx.fillStyle = p.color;
+            ctx.globalAlpha = p.life;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, 3 * p.life, 0, Math.PI * 2);
+            ctx.fill();
+        });
+        ctx.globalAlpha = 1.0; // Resetar transparência
+
+        // Desenhar linha do Swipe
+        if (isSlicerDrawing && slicerSwipePoints.length > 1) {
+            ctx.strokeStyle = '#ec4899';
+            ctx.lineWidth = 4;
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+            ctx.shadowColor = '#f472b6';
+            ctx.shadowBlur = 8;
+            ctx.beginPath();
+            ctx.moveTo(slicerSwipePoints[0].x, slicerSwipePoints[0].y);
+            for (let i = 1; i < slicerSwipePoints.length; i++) {
+                ctx.lineTo(slicerSwipePoints[i].x, slicerSwipePoints[i].y);
+            }
+            ctx.stroke();
+            ctx.shadowBlur = 0; // reset
+        }
+
+        // HUD de vidas no Canvas
+        ctx.fillStyle = '#ffffff';
+        ctx.font = "12px Outfit";
+        ctx.textAlign = "left";
+        ctx.fillText(`Mente: ${'❤️'.repeat(slicerLives)}`, 10, 20);
+    }
+
+    // --- SWIPE EVENT HANDLERS PARA SLICER ---
+    function getCanvasMousePos(e) {
+        const rect = canvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        return {
+            x: (clientX - rect.left) / rect.width * 320,
+            y: (clientY - rect.top) / rect.height * 240
+        };
+    }
+
+    function handleSlicerMouseDown(e) {
+        isSlicerDrawing = true;
+        const pos = getCanvasMousePos(e);
+        slicerSwipePoints = [pos];
+    }
+
+    function handleSlicerMouseMove(e) {
+        if (!isSlicerDrawing) return;
+        const pos = getCanvasMousePos(e);
+        slicerSwipePoints.push(pos);
+        if (slicerSwipePoints.length > 8) slicerSwipePoints.shift();
+    }
+
+    function handleSlicerMouseUp() {
+        isSlicerDrawing = false;
+        slicerSwipePoints = [];
+    }
+
+    function handleSlicerTouchStart(e) {
+        isSlicerDrawing = true;
+        const pos = getCanvasMousePos(e);
+        slicerSwipePoints = [pos];
+    }
+
+    function handleSlicerTouchMove(e) {
+        if (!isSlicerDrawing) return;
+        const pos = getCanvasMousePos(e);
+        slicerSwipePoints.push(pos);
+        if (slicerSwipePoints.length > 8) slicerSwipePoints.shift();
+    }
+
+    function handleSlicerTouchEnd() {
+        isSlicerDrawing = false;
+        slicerSwipePoints = [];
+    }
+
+    // --- GAME OVER ARCADE ---
+    function triggerArcadeGameOver(reason) {
+        isArcadeGameOver = true;
+        let highscoreChanged = false;
+        let xpGranted = 0;
+
+        if (activeArcadeGame === 'snake') {
+            if (arcadeScore > state.snakeHighscore) {
+                state.snakeHighscore = arcadeScore;
+                highscoreChanged = true;
+            }
+            xpGranted = Math.min(20, Math.floor(arcadeScore / 10));
+        } else if (activeArcadeGame === 'catcher') {
+            if (arcadeScore > state.catcherHighscore) {
+                state.catcherHighscore = arcadeScore;
+                highscoreChanged = true;
+            }
+            xpGranted = Math.min(25, Math.floor(arcadeScore / 10));
+        } else if (activeArcadeGame === 'surfer') {
+            if (arcadeScore > state.surferHighscore) {
+                state.surferHighscore = arcadeScore;
+                highscoreChanged = true;
+            }
+            xpGranted = Math.min(25, Math.floor(arcadeScore / 10));
+        } else if (activeArcadeGame === 'slicer') {
+            if (arcadeScore > state.slicerHighscore) {
+                state.slicerHighscore = arcadeScore;
+                highscoreChanged = true;
+            }
+            xpGranted = Math.min(25, Math.floor(arcadeScore / 10));
+        }
+
+        saveState();
+
+        gameOverTitle.innerText = highscoreChanged ? "🏆 Novo Recorde!" : "Fim de Jogo";
+        gameOverReason.innerText = reason;
+        gameFinalScore.innerText = arcadeScore;
+        gameXpRewarded.innerText = xpGranted;
+        gameOverOverlay.classList.remove('hidden');
+
+        if (xpGranted > 0) {
+            addXP(xpGranted);
+        } else {
+            showToast('Tente fazer mais pontos para ganhar XP!', 'info');
+        }
+
+        updateArcadeHighscoresUI();
+    }
+
+    // --- TECLADO E CLIQUE DPAD / LATERAL BINDINGS ---
+    window.addEventListener('keydown', (e) => {
+        if (!activeArcadeGame) return;
+
+        if (activeArcadeGame === 'snake') {
+            if (e.key === 'ArrowUp' && snakeDir.y !== 1) snakeNextDir = { x: 0, y: -1 };
+            if (e.key === 'ArrowDown' && snakeDir.y !== -1) snakeNextDir = { x: 0, y: 1 };
+            if (e.key === 'ArrowLeft' && snakeDir.x !== 1) snakeNextDir = { x: -1, y: 0 };
+            if (e.key === 'ArrowRight' && snakeDir.x !== -1) snakeNextDir = { x: 1, y: 0 };
+            if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.key)) e.preventDefault();
+        } else if (activeArcadeGame === 'catcher') {
+            if (e.key === 'ArrowLeft') keyState.left = true;
+            if (e.key === 'ArrowRight') keyState.right = true;
+            if (['ArrowLeft', 'ArrowRight'].includes(e.key)) e.preventDefault();
+        } else if (activeArcadeGame === 'surfer') {
+            if (e.key === 'ArrowLeft') {
+                if (surferLane > 0) surferLane--;
+            }
+            if (e.key === 'ArrowRight') {
+                if (surferLane < 2) surferLane++;
+            }
+            if (['ArrowLeft', 'ArrowRight'].includes(e.key)) e.preventDefault();
+        }
+    });
+
+    window.addEventListener('keyup', (e) => {
+        if (activeArcadeGame === 'catcher') {
+            if (e.key === 'ArrowLeft') keyState.left = false;
+            if (e.key === 'ArrowRight') keyState.right = false;
+        }
+    });
+
+    // Touch D-PAD Cobrinha
+    document.getElementById('dpad-up').addEventListener('mousedown', () => { if(snakeDir.y !== 1) snakeNextDir = { x: 0, y: -1 }; });
+    document.getElementById('dpad-down').addEventListener('mousedown', () => { if(snakeDir.y !== -1) snakeNextDir = { x: 0, y: 1 }; });
+    document.getElementById('dpad-left').addEventListener('mousedown', () => { if(snakeDir.x !== 1) snakeNextDir = { x: -1, y: 0 }; });
+    document.getElementById('dpad-right').addEventListener('mousedown', () => { if(snakeDir.x !== -1) snakeNextDir = { x: 1, y: 0 }; });
+
+    document.getElementById('dpad-up').addEventListener('touchstart', (e) => { e.preventDefault(); if(snakeDir.y !== 1) snakeNextDir = { x: 0, y: -1 }; });
+    document.getElementById('dpad-down').addEventListener('touchstart', (e) => { e.preventDefault(); if(snakeDir.y !== -1) snakeNextDir = { x: 0, y: 1 }; });
+    document.getElementById('dpad-left').addEventListener('touchstart', (e) => { e.preventDefault(); if(snakeDir.x !== 1) snakeNextDir = { x: -1, y: 0 }; });
+    document.getElementById('dpad-right').addEventListener('touchstart', (e) => { e.preventDefault(); if(snakeDir.x !== -1) snakeNextDir = { x: 1, y: 0 }; });
+
+    // Touch Botões Coletor / Faixas do Runner
+    const catchL = document.getElementById('catcher-left');
+    const catchR = document.getElementById('catcher-right');
+
+    const handleLClick = (e) => {
+        e.preventDefault();
+        if (activeArcadeGame === 'catcher') keyState.left = true;
+        if (activeArcadeGame === 'surfer') {
+            if (surferLane > 0) surferLane--;
+        }
+    };
+    const handleRClick = (e) => {
+        e.preventDefault();
+        if (activeArcadeGame === 'catcher') keyState.right = true;
+        if (activeArcadeGame === 'surfer') {
+            if (surferLane < 2) surferLane++;
+        }
+    };
+
+    catchL.addEventListener('mousedown', handleLClick);
+    catchL.addEventListener('mouseup', () => { if (activeArcadeGame === 'catcher') keyState.left = false; });
+    catchL.addEventListener('mouseleave', () => { if (activeArcadeGame === 'catcher') keyState.left = false; });
+    catchR.addEventListener('mousedown', handleRClick);
+    catchR.addEventListener('mouseup', () => { if (activeArcadeGame === 'catcher') keyState.right = false; });
+    catchR.addEventListener('mouseleave', () => { if (activeArcadeGame === 'catcher') keyState.right = false; });
+
+    catchL.addEventListener('touchstart', handleLClick);
+    catchL.addEventListener('touchend', (e) => { e.preventDefault(); if (activeArcadeGame === 'catcher') keyState.left = false; });
+    catchR.addEventListener('touchstart', handleRClick);
+    catchR.addEventListener('touchend', (e) => { e.preventDefault(); if (activeArcadeGame === 'catcher') keyState.right = false; });
+
+    document.querySelectorAll('.game-select-card').forEach(card => {
+        card.addEventListener('click', () => {
+            const gameKey = card.getAttribute('data-game');
+            document.getElementById('arcade-selection').classList.add('hidden');
+            document.getElementById('arcade-gameplay-container').classList.remove('hidden');
+            startArcadeGame(gameKey);
+        });
+    });
+
+    document.getElementById('btn-back-to-arcade').addEventListener('click', () => {
+        stopAllArcadeGames();
+        document.getElementById('arcade-gameplay-container').classList.add('hidden');
+        document.getElementById('arcade-selection').classList.remove('hidden');
+        updateArcadeHighscoresUI();
+    });
+
+    document.getElementById('btn-restart-arcade').addEventListener('click', () => {
+        if (activeArcadeGame) {
+            startArcadeGame(activeArcadeGame);
+        }
+    });
+
+    // --- TOGGLE DE ABAS DE DESAFIO ---
+    const toggleQuizModeBtn = document.getElementById('toggle-quiz-mode');
+    const toggleGameModeBtn = document.getElementById('toggle-game-mode');
+    const toggleArcadeModeBtn = document.getElementById('toggle-arcade-mode');
+    
+    const quizContentArea = document.getElementById('quiz-content-area');
+    const gameContentArea = document.getElementById('game-content-area');
+    const arcadeContentArea = document.getElementById('arcade-content-area');
+
+    toggleQuizModeBtn.addEventListener('click', () => {
+        stopAllArcadeGames();
+        setActiveTabBtn(toggleQuizModeBtn);
+        showContentArea(quizContentArea);
+        selectQuizQuestion();
+    });
+
+    toggleGameModeBtn.addEventListener('click', () => {
+        stopAllArcadeGames();
+        setActiveTabBtn(toggleGameModeBtn);
+        showContentArea(gameContentArea);
+        startChoiceGame();
+    });
+
+    toggleArcadeModeBtn.addEventListener('click', () => {
+        setActiveTabBtn(toggleArcadeModeBtn);
+        showContentArea(arcadeContentArea);
+        document.getElementById('arcade-gameplay-container').classList.add('hidden');
+        document.getElementById('arcade-selection').classList.remove('hidden');
+        updateArcadeHighscoresUI();
+    });
+
+    function setActiveTabBtn(btn) {
+        document.querySelectorAll('.segment-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+    }
+
+    function showContentArea(area) {
+        quizContentArea.classList.add('hidden');
+        gameContentArea.classList.add('hidden');
+        arcadeContentArea.classList.add('hidden');
+        area.classList.remove('hidden');
+    }
+
+
+    // --- MOOD TRACKER & HISTÓRICO ---
+    const moodFeedback = document.getElementById('mood-feedback');
+    const registrarFeelingBtn = document.getElementById('btn-registrar-feeling');
+    const moodHistoryList = document.getElementById('mood-history-list');
+    let selectedEmoji = null;
+
+    const moodResponses = {
+        '😃': { text: 'Incrível! Compartilhe seu bom humor e energia com as pessoas ao redor!', type: 'success' },
+        '🙂': { text: 'Que bom! Dias equilibrados formam a base para o autocuidado constante.', type: 'success' },
+        '😐': { text: 'Tudo bem se sentir neutro. Que tal tirar 5 minutos para alongar e respirar?', type: 'info' },
+        '😔': { text: 'Lamentamos que esteja para baixo. Falar com um amigo de confiança ajuda a aliviar pesos.', type: 'info' },
+        '😰': { text: 'Ansiedade é difícil. Faça o exercício 4-4-4: respire por 4s, segure por 4s e expire por 4s.', type: 'error' }
+    };
+
+    document.querySelectorAll('.emoji-item').forEach(emoji => {
+        emoji.addEventListener('click', () => {
+            document.querySelectorAll('.emoji-item').forEach(e => e.classList.remove('selected'));
+            emoji.classList.add('selected');
+            selectedEmoji = emoji.getAttribute('data-mood');
+        });
+    });
+
+    registrarFeelingBtn.addEventListener('click', () => {
+        if (!selectedEmoji) {
+            showToast('Selecione uma carinha para registrar!', 'error');
+            return;
+        }
+
+        const date = new Date();
+        const timeStr = date.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+        
+        state.moods.unshift({ emoji: selectedEmoji, time: timeStr });
+        if (state.moods.length > 5) state.moods.pop();
+        
+        saveState();
+        renderMoodHistory();
+        
+        const res = moodResponses[selectedEmoji];
+        moodFeedback.style.display = 'block';
+        
+        if (res.type === 'success') {
+            moodFeedback.style.background = '#d1fae5';
+            moodFeedback.style.color = '#065f46';
+            moodFeedback.style.border = '1px solid #10b981';
+        } else if (res.type === 'error') {
+            moodFeedback.style.background = '#fee2e2';
+            moodFeedback.style.color = '#991b1b';
+            moodFeedback.style.border = '1px solid #ef4444';
+        } else {
+            moodFeedback.style.background = '#eff6ff';
+            moodFeedback.style.color = '#1e40af';
+            moodFeedback.style.border = '1px solid #3b82f6';
+        }
+
+        moodFeedback.innerHTML = `❤️ <strong>Humor registrado!</strong> ${res.text}`;
+        addXP(10);
+        completeQuest('moodLogged', 10, 'Registrar Humor');
+        
+        document.querySelectorAll('.emoji-item').forEach(e => e.classList.remove('selected'));
+        selectedEmoji = null;
+    });
+
+    function renderMoodHistory() {
+        moodHistoryList.innerHTML = '';
+        if (state.moods.length === 0) {
+            moodHistoryList.innerHTML = '<p class="empty-history">Nenhum registro ainda hoje.</p>';
+            return;
+        }
+
+        state.moods.forEach(item => {
+            const div = document.createElement('div');
+            div.className = 'history-item';
+            
+            let description = 'Indefinido';
+            if (item.emoji === '😃') description = 'Muito Feliz / Disposto';
+            if (item.emoji === '🙂') description = 'Bem / Calmo';
+            if (item.emoji === '😐') description = 'Neutro / Pensativo';
+            if (item.emoji === '😔') description = 'Triste / Cansado';
+            if (item.emoji === '😰') description = 'Ansioso / Tenso';
+
+            div.innerHTML = `<span class="hist-emoji">${item.emoji}</span> <span class="hist-desc">${description}</span> <span class="hist-time">${item.time}</span>`;
+            moodHistoryList.appendChild(div);
+        });
+    }
+
+
+    // --- MODAL DE CONTEÚDO EDUCATIVO ---
+    const infoModal = document.getElementById('info-modal');
+    const closeInfoBtn = document.querySelector('.close-info-modal');
+    const infoTitle = document.getElementById('info-title');
+    const infoBody = document.getElementById('info-body');
+
+    const drugContents = {
+        alcool: {
+            title: '🍺 Álcool e o Cérebro Jovem',
+            body: `
+                <p>O cérebro continua se desenvolvendo até aproximadamente os 25 anos. O uso precoce de álcool pode prejudicar seriamente esse processo.</p>
+                <br>
+                <h4 style="color:#2563eb; margin-bottom: 5px;">Principais Impactos:</h4>
+                <ul style="list-style-type: disc; padding-left: 20px; margin-bottom: 15px;">
+                    <li><strong>Córtex Pré-frontal:</strong> Responsável por tomar decisões racionais, julgar riscos e controlar impulsos. O álcool atrofia seu desenvolvimento.</li>
+                    <li><strong>Memória e Aprendizado:</strong> Afeta o hipocampo, dificultando a retenção de novos conteúdos escolares e habilidades.</li>
+                    <li><strong>Autocontrole:</strong> Aumenta comportamentos impulsivos e chances de acidentes ou situações de risco.</li>
+                </ul>
+                <p><em>Escolher não beber na adolescência é proteger suas conquistas futures!</em></p>
+            `
+        },
+        vape: {
+            title: '💨 Riscos do Vape (Cigarro Eletrônico)',
+            body: `
+                <p>Ao contrário do que muitos pensam, o vape não é "apenas vapor de água". Ele contém substâncias químicas nocivas e nicotina ultra-concentrada.</p>
+                <br>
+                <h4 style="color:#2563eb; margin-bottom: 5px;">Mitos e Verdades:</h4>
+                <ul style="list-style-type: disc; padding-left: 20px; margin-bottom: 15px;">
+                    <li><strong>Dependência Rápida:</strong> Um único cartucho de pod pode conter tanta nicotina quanto 20 cigarros comuns.</li>
+                    <li><strong>Prejuízo Cognitivo:</strong> A nicotina altera as sinapses em formação, prejudicando a atenção, o foco e aumentando os níveis de ansiedade a longo prazo.</li>
+                    <li><strong>Problemas Pulmonares:</strong> O vapor contém metais pesados e compostos cancerígenos que causam inflamações severas.</li>
+                </ul>
+                <p><em>Proteja seus pulmões e seus neurônios das armadilhas do sabor artificial!</em></p>
+            `
+        },
+        cannabis: {
+            title: '🌿 Cannabis: O que a ciência diz',
+            body: `
+                <p>O uso frequente de cannabis durante a fase de maturação do sistema nervoso central está ligado a alterações de conectividade neural.</p>
+                <br>
+                <h4 style="color:#2563eb; margin-bottom: 5px;">Consequências Clínicas:</h4>
+                <ul style="list-style-type: disc; padding-left: 20px; margin-bottom: 15px;">
+                    <li><strong>Atenção e Foco:</strong> Queda no desempenho acadêmico devido ao comprometimento da memória operacional (de curto prazo).</li>
+                    <li><strong>Saúde Mental:</strong> Em pessoas propensas, pode atuar como gatilho para quadros de psicose, depressão e transtornos de ansiedade.</li>
+                    <li><strong>Motivação:</strong> Síndrome amotivacional, que reduz a energia e a iniciativa para alcançar objetivos escolares e profissionais.</li>
+                </ul>
+                <p><em>A ciência comprova: adiar qualquer uso de substâncias protege o potencial da sua mente!</em></p>
+            `
+        }
+    };
+
+    document.querySelectorAll('.btn-info').forEach(button => {
+        button.addEventListener('click', () => {
+            const subject = button.getAttribute('data-subject');
+            const data = drugContents[subject];
+            if (data) {
+                infoTitle.innerText = data.title;
+                infoBody.innerHTML = data.body;
+                infoModal.classList.remove('hidden');
+            }
+        });
+    });
+
+    closeInfoBtn.addEventListener('click', () => {
+        infoModal.classList.add('hidden');
+    });
+
+
+    // --- MODAL SOS ---
+    const sosModal = document.getElementById('sos-modal');
+    const openSosBtn = document.getElementById('btn-sos-modal');
+    const closeSosBtn = document.querySelector('.close-modal');
+
+    openSosBtn.addEventListener('click', () => {
+        sosModal.classList.remove('hidden');
+    });
+
+    closeSosBtn.addEventListener('click', () => {
+        sosModal.classList.add('hidden');
+    });
+
+    window.addEventListener('click', (event) => {
+        if (event.target === sosModal) sosModal.classList.add('hidden');
+        if (event.target === infoModal) infoModal.classList.add('hidden');
+        if (event.target === document.getElementById('levelup-modal')) {
+            document.getElementById('levelup-modal').classList.add('hidden');
+        }
+    });
+
+
+    // --- INICIALIZAÇÃO DO APP ---
+    document.addEventListener('DOMContentLoaded', () => {
+        loadState();
+        updateUIFromState();
+        selectQuizQuestion();
+    });
+</script>
+
+</body>
+</html>
